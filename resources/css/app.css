@@ -1,0 +1,54 @@
+@import "bootstrap/dist/css/bootstrap.min.css";
+
+/* ------------------------------------------------------------------
+   Gaya tambahan RentCar Bandung.
+   Bootstrap 5 tetap menjadi dasar; di sini hanya warna dan detail kecil.
+   ------------------------------------------------------------------ */
+
+:root {
+    --rc-dark: #0b2545;
+    --rc-soft: #f6f8fc;
+}
+
+body {
+    background-color: var(--rc-soft);
+}
+
+/* Navbar memakai biru tua agar berbeda dari warna tombol primary */
+.navbar-rc {
+    background-color: var(--rc-dark);
+}
+
+/* Bagian pembuka di halaman beranda */
+.hero {
+    background: linear-gradient(135deg, #0b2545 0%, #13315c 55%, #0d6efd 100%);
+    color: #fff;
+}
+
+/* Kartu: tanpa garis tepi, hanya bayangan tipis */
+.card {
+    border: 0;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 1px 3px rgba(16, 24, 40, .10);
+}
+
+/* Foto mobil di katalog: tinggi seragam, gambar tidak gepeng */
+.car-photo {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.site-footer {
+    background-color: #fff;
+    border-top: 1px solid #e9ecef;
+}
+
+.badge-soft {
+    background-color: rgba(13, 110, 253, .12);
+    color: #0a58ca;
+}
+
+/* Isi tabel rata atas-bawah di tengah */
+.table > :not(caption) > * > * {
+    vertical-align: middle;
+}
