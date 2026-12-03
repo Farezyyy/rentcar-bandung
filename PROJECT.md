@@ -49,15 +49,15 @@ Pencatatan sewa manual di rental mobil rawan **bentrok jadwal** (satu mobil dise
 
 ## 2. Checklist Ketentuan Tugas
 
-- [ ] **1. Authentication** — login, register, logout (Breeze). Semua halaman privat hanya bisa dibuka setelah login.
-- [ ] **2. CRUD** — minimal **4 tabel** yang benar-benar terhubung database: `categories`, `cars`, `rentals`, `payments` (+ `users` lewat Breeze).
-- [ ] **3. Routing + Controller** — memakai **resource controller**; tidak ada logika di `routes/web.php` (hanya pemanggilan controller).
-- [ ] **4. Form validasi** — validasi di controller/store request; pesan error ditampilkan di Blade.
-- [ ] **5. Blade layout** — layout utama `layouts/app.blade.php` dengan `@extends`, `@section`, dan komponen `@include` (navbar, footer, alert).
-- [ ] **6. Keamanan dasar** — `@csrf` di semua form, `@method('PUT'/'DELETE')` untuk update/hapus, `$fillable` di setiap model, tidak ada kredensial di kode.
-- [ ] **7. Authorization role** — middleware buatan sendiri `role` (`admin` / `user`) + pengecekan kepemilikan data di controller (user hanya lihat/ubah rental miliknya).
-- [ ] **8. Kode rapi** — komentar singkat di bagian penting, relasi Eloquent dipakai (bukan query manual `JOIN` untuk semua join).
-- [ ] **9. GitHub** — repo berisi source code, `.env` **tidak** ikut, ada `.env.example` dan `README.md`.
+- [x] **1. Authentication** — login, register, logout (Breeze). Semua halaman privat hanya bisa dibuka setelah login.
+- [x] **2. CRUD** — minimal **4 tabel** yang benar-benar terhubung database: `categories`, `cars`, `rentals`, `payments` (+ `users` lewat Breeze).
+- [x] **3. Routing + Controller** — memakai **resource controller**; tidak ada logika di `routes/web.php` (hanya pemanggilan controller).
+- [x] **4. Form validasi** — validasi di controller/store request; pesan error ditampilkan di Blade.
+- [x] **5. Blade layout** — layout utama `layouts/app.blade.php` dengan `@extends`, `@section`, dan komponen `@include` (navbar, footer, alert).
+- [x] **6. Keamanan dasar** — `@csrf` di semua form, `@method('PUT'/'DELETE')` untuk update/hapus, `$fillable` di setiap model, tidak ada kredensial di kode.
+- [x] **7. Authorization role** — middleware buatan sendiri `role` (`admin` / `user`) + pengecekan kepemilikan data di controller (user hanya lihat/ubah rental miliknya).
+- [x] **8. Kode rapi** — komentar singkat di bagian penting, relasi Eloquent dipakai (bukan query manual `JOIN` untuk semua join).
+- [x] **9. GitHub** — repo berisi source code, `.env` **tidak** ikut, ada `.env.example` dan `README.md`.
 - [ ] **10. Laporan** — maksimal 4 halaman A4, diunggah ke LMS: identitas, deskripsi, fitur, tabel & relasi, pembagian tugas, screenshot, link GitHub, kendala & solusi.
 
 ---
@@ -273,7 +273,7 @@ Aturan umum: validasi ditulis di controller (`$request->validate([...])`, bila p
 - [x] **LANGKAH 7** — Admin kelola rental (daftar + filter + ubah status + edit/hapus) dan halaman riwayat rental user (hanya milik sendiri).
 - [x] **LANGKAH 8** — Pembayaran: upload bukti transfer, lihat bukti (admin), verifikasi/tolak, otomatis ubah status rental bila perlu.
 - [x] **LANGKAH 9** — Dashboard admin: statistik + pendapatan + rental terbaru; ganti halaman `dashboard` bawaan Breeze.
-- [ ] **LANGKAH 10** — Finishing: rapikan validasi & pesan error, `README.md` (cara jalan di Laragon), checklist keamanan (`.env` tidak ter-commit, `@csrf`, `$fillable`, otorisasi), uji semua role, siapkan laporan 4 halaman & link GitHub.
+- [x] **LANGKAH 10** — Finishing: rapikan validasi & pesan error, `README.md` (cara jalan di Laragon), checklist keamanan (`.env` tidak ter-commit, `@csrf`, `$fillable`, otorisasi), uji semua role, siapkan laporan 4 halaman & link GitHub. *(kode selesai; laporan 4 halaman + screenshot + push GitHub tetap tugas anggota)*
 
 Aturan tiap tahap: berhenti setelah selesai, tunjukkan cara menguji, tunggu konfirmasi pengguna.
 
@@ -381,4 +381,4 @@ Isi nama anggota di bawah ini, lalu centang siapa mengerjakan apa. **Setiap bari
 | 7 | Kelola rental admin + riwayat user | **selesai** | | `Rental::TRANSISI` + `statusBerikutnya()` + `WARNA`; `Admin\RentalController` (index filter status + pencarian nama/plat, show, edit, update, `ubahStatus`, destroy) dengan `admin.rentals.*`; view `admin/rentals/{index,show,edit}`, tab Rental di menu admin; `RentalController@index` untuk riwayat user (`user/rental`) + view `user/rentals/index`; edit tanggal menghitung ulang total & mengecek bentrok dengan `abaikanId`; hapus rental ikut menghapus payment (cascade). Diuji HTTP: 4 rental, filter dikonfirmasi=1, cari siti=2, menunggu->dikonfirmasi, lompat dikonfirmasi->selesai ditolak, tanggal bentrok ditolak, 28-30 Des total 3x400rb=1.200.000, riwayat budi hanya id 1/3/5, hapus rental menghapus payment, pelanggan 403, detail rental orang 403 |
 | 8 | Pembayaran + verifikasi | **selesai** | | `Payment::STATUS`/`WARNA`; `PaymentController` (create/store, updateOrCreate per `rental_id`, bukti wajib untuk transfer, unggah ulang setelah ditolak) route `user.payments.*`; `Admin\PaymentController` (index filter status, verifikasi, tolak) route `admin.payments.*`; verifikasi memakai `DB::transaction` dan otomatis menaikkan rental `menunggu` -> `dikonfirmasi`; tab Pembayaran di menu admin; kartu pembayaran di detail booking user + view `user/payments/create`. Diuji HTTP: 403 rental orang, tanpa bukti ditolak, file .txt ditolak, jumlah 0 ditolak, upload png jadi `menunggu`, admin tolak -> `ditolak`, unggah ulang -> `menunggu`, verifikasi -> payment `diverifikasi` + rental `dikonfirmasi`, ubah setelah diverifikasi ditolak, bukti `/storage/...` 200, pelanggan 403 |
 | 9 | Dashboard admin | **selesai** | | `DashboardController@admin` menghitung total mobil, mobil tersedia, rental aktif (`dikonfirmasi`/`berjalan`), pendapatan dari `payments.diverifikasi`, jumlah pembayaran `menunggu`, dan 5 rental terbaru (`with('user','car')`); view `admin/dashboard` berisi 4 kartu statistik + alert pembayaran menunggu + tabel 5 rental terbaru; `@user` juga diberi statistik total booking, rental aktif, total pengeluaran. Diuji HTTP dengan membandingkan angka halaman vs query DB: 13 mobil, 10 tersedia, 2 aktif, pendapatan Rp 2.500.000, 1 pembayaran menunggu; dashboard budi 2 booking, 1 aktif, Rp 1.400.000 |
-| 10 | Finishing, README, laporan | belum | | |
+| 10 | Finishing, README, laporan | **kode selesai** | | `lang/id/{validation,auth,passwords,pagination}.php` + `APP_LOCALE=id`; profil menambah no_hp/alamat dengan `ProfileUpdateRequest` (max 100, regex no HP); pesan validasi register Indonesia; `README.md` (Laragon, akun demo, daftar URL, struktur, catatan keamanan); audit: 0 form POST tanpa `@csrf`, semua model `$fillable`, tidak ada `{!! !!}`, tidak ada `request->all()`, 4 `abort_if` kepemilikan, middleware `role:admin`; uji asap semua role (tamu/daftar/booking/bayar/verifikasi/berjalan/selesai + semua halaman admin & user 200); `git init` + commit awal 149 file, `.env` terabaikan. Sisa: laporan 4 halaman, screenshot, push GitHub |
