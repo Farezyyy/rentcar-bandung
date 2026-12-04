@@ -190,6 +190,10 @@ Beberapa bagian yang sering ditanyakan saat presentasi:
 5. Route admin dilindungi middleware `role:admin`; route pelanggan memakai `auth`.
 6. Query memakai Eloquent/query builder dengan binding, bukan string SQL gabungan.
 7. Untuk demo akhir, set `APP_DEBUG=false` di `.env` agar error SQL tidak tampil ke pengguna.
+8. Token CSRF basi (tombol Masuk diklik dua kali, tombol Back, sesi habis) tidak berakhir di
+   layar "419 Page Expired" buntu: `bootstrap/app.php` mengantar ke dashboard bila sudah login,
+   atau kembali ke formulir dengan pesan ramah. Halaman HTML dikirim `Cache-Control: no-store`
+   (`App\Http\Middleware\NoStoreResponse`) supaya formulir bertoken lama tidak dipulihkan cache.
 
 ---
 
